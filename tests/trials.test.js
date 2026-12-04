@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const trials = JSON.parse(readFileSync(new URL('../data/trials.json', import.meta.url), 'utf8')).trials;
-const chars = JSON.parse(readFileSync(new URL('../data/characters.json', import.meta.url), 'utf8'));
+const trials = JSON.parse(readFileSync(new URL('../public/tay-du-ky/data/trials.json', import.meta.url), 'utf8')).trials;
+const chars = JSON.parse(readFileSync(new URL('../public/tay-du-ky/data/characters.json', import.meta.url), 'utf8'));
 const MECHANICS = new Set(['boss', 'puzzle', 'escort', 'trick', 'river', 'fight']);
 
 test('có đúng 81 kiếp nạn, thứ tự 1..81 liên tục', () => {

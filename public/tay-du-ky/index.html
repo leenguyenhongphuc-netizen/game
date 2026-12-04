@@ -2,72 +2,150 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Tây Du Ký: Kiếp nạn Lưu Sa hà (demo)</title>
-  <link rel="icon" href="/favicon.svg" />
-  <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #9fe3ff; font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; }
-    #scene { position: fixed; inset: 0; }
-    #hud { position: fixed; left: 14px; top: 14px; width: min(360px, calc(100% - 28px)); background: rgba(255,255,255,0.92); border-radius: 18px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); color: #2a2050; pointer-events: none; }
-    #hud h1 { margin: 0 0 4px; font-size: 18px; }
-    #hud .sub { font-size: 13px; color: #5b5285; margin-bottom: 10px; }
-    #steps { list-style: none; padding: 0; margin: 0; }
-    #steps li { padding: 7px 10px; margin-bottom: 6px; border-radius: 12px; background: #f1eefc; font-weight: 700; font-size: 14px; }
-    #steps li.done { background: #d8f7e9; color: #15794d; }
-    #steps li.done::before { content: "✓  "; }
-    #steps li.now { background: #ffe45c; }
-    #stats { margin-top: 8px; font-size: 13px; color: #5b5285; font-weight: 700; }
-    #controls { position: fixed; right: 14px; bottom: 14px; background: rgba(42,32,80,0.82); color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13px; line-height: 1.6; pointer-events: none; }
-    #controls b { color: #ffe45c; }
-    #who { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 8px; }
-    #who button { font: inherit; font-weight: 800; border: 0; border-radius: 14px; padding: 9px 14px; background: rgba(255,255,255,0.92); color: #2a2050; cursor: pointer; box-shadow: 0 4px 0 rgba(42,32,80,0.25); }
-    #who button.on { background: #ff9f1c; color: #fff; }
-    #toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -20px); background: #2a2050; color: #fff; padding: 10px 18px; border-radius: 14px; font-weight: 800; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; }
-    #toast.show { opacity: 1; transform: translate(-50%, 0); }
-    #win { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(42,32,80,0.45); }
-    #win.show { display: flex; }
-    #win .card { background: #fff; border-radius: 24px; padding: 26px 30px; text-align: center; max-width: 420px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
-    #win h2 { margin: 0 0 8px; font-size: 26px; color: #2a2050; }
-    #win p { margin: 6px 0; color: #5b5285; font-weight: 700; }
-    #win button { font: inherit; font-weight: 900; border: 0; border-radius: 16px; padding: 12px 20px; margin-top: 12px; background: #ff9f1c; color: #fff; cursor: pointer; box-shadow: 0 5px 0 #d46a00; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tây Du Ký: Cùng đi thỉnh kinh</title>
+  <link rel="icon" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
   <script type="importmap">
-    { "imports": { "three": "/vendor/three.module.js" } }
+    { "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      } }
   </script>
 </head>
 <body>
-  <div id="scene"></div>
-
-  <div id="hud">
-    <h1>Kiếp nạn: Lưu Sa hà</h1>
-    <div class="sub">Cùng nhau đưa Đường Tăng qua sông cát. Không ai đánh nhau, chỉ cần làm đúng việc của mình.</div>
-    <ul id="steps">
-      <li id="s1">1. Ngộ Không kéo ván qua sông (giữ E ở bến xa)</li>
-      <li id="s2">2. Bát Giới đẩy đá chặn đầu ván bên này</li>
-      <li id="s3">3. Sa Tăng giữ đầu ván bên kia cho khỏi lật</li>
-      <li id="s4">4. Đường Tăng đi qua ván (hoặc cưỡi Bạch Long Mã)</li>
-    </ul>
-    <div id="stats"></div>
-  </div>
-
-  <div id="controls">
-    <b>Di chuyển</b>: WASD / phím mũi tên<br />
-    <b>Tương tác</b>: giữ E<br />
-    <b>Đổi nhân vật</b>: phím 1–5 hoặc nút dưới<br />
-    <b>Chơi lại</b>: R
-  </div>
-
-  <div id="who"></div>
-  <div id="toast"></div>
-
-  <div id="win">
+  <!-- Đăng nhập -->
+  <section class="screen active" id="s-login">
     <div class="card">
-      <h2>Qua kiếp nạn rồi!</h2>
-      <p id="win-text"></p>
-      <button id="win-again">Chơi lại</button>
+      <h1>Tây Du Ký</h1>
+      <p class="sub">Cùng nhau đi thỉnh kinh, vượt 81 kiếp nạn</p>
+      <label class="field">
+        <span>Tên của bạn</span>
+        <input id="login-name" maxlength="14" placeholder="Nhập tên..." autocomplete="off" />
+      </label>
+      <button id="btn-login" class="btn primary">Vào game</button>
+      <button id="btn-continue" class="btn" hidden>Tiếp tục</button>
+      <p id="login-msg" class="msg"></p>
+      <p class="fine">Đăng nhập tạm thời lưu trên trình duyệt này. Đăng nhập tài khoản thật sẽ làm sau.</p>
     </div>
-  </div>
+  </section>
 
-  <script type="module" src="./game.js"></script>
+  <!-- Giới thiệu cốt truyện -->
+  <section class="screen" id="s-intro">
+    <div class="card wide">
+      <p class="chapter" id="intro-count"></p>
+      <div id="intro-text" class="story"></div>
+      <div class="row">
+        <button id="btn-skip" class="btn ghost">Bỏ qua</button>
+        <button id="btn-next" class="btn primary">Tiếp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chọn nhân vật -->
+  <section class="screen" id="s-select">
+    <div class="wrap">
+      <h2>Chọn nhân vật của bạn</h2>
+      <p class="sub">Bạn điều khiển một nhân vật. Các nhân vật còn lại do máy điều khiển trong bản demo này.</p>
+      <div id="char-grid" class="char-grid"></div>
+      <div class="row center">
+        <button id="btn-confirm-char" class="btn primary" disabled>Chọn nhân vật này</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bản đồ 81 kiếp nạn -->
+  <section class="screen" id="s-map">
+    <div class="wrap">
+      <header class="bar">
+        <div>
+          <h2>81 kiếp nạn</h2>
+          <p class="sub" id="map-sub"></p>
+        </div>
+        <div class="row">
+          <button id="btn-change-char" class="btn ghost">Đổi nhân vật</button>
+          <button id="btn-logout" class="btn ghost">Đổi tên</button>
+        </div>
+      </header>
+      <div id="map-grid" class="map"></div>
+    </div>
+  </section>
+
+  <!-- Thông tin kiếp nạn trước khi vào -->
+  <section class="screen" id="s-brief">
+    <div class="card wide">
+      <p class="chapter" id="brief-no"></p>
+      <h2 id="brief-title"></h2>
+      <p class="story" id="brief-story"></p>
+      <p class="goal"><b>Việc chung:</b> <span id="brief-goal"></span></p>
+      <p class="sub" id="brief-save"></p>
+      <div class="row">
+        <button id="btn-back-map" class="btn ghost">Về bản đồ</button>
+        <button id="btn-restart-level" class="btn" hidden>Chơi lại từ đầu</button>
+        <button id="btn-continue-cp" class="btn primary" hidden>Tiếp tục từ điểm lưu</button>
+        <button id="btn-play" class="btn primary">Bắt đầu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Đang tải -->
+  <section class="screen" id="s-loading">
+    <div class="card">
+      <p id="loading-text">Đang tải nhân vật...</p>
+    </div>
+  </section>
+
+  <!-- Màn chơi -->
+  <section class="screen" id="s-game">
+    <div id="game-host"></div>
+
+    <div id="hud">
+      <div class="top">
+        <button id="btn-exit" class="pill ghost-pill">‹ Bản đồ</button>
+        <div class="pill" id="hud-title"></div>
+        <div class="pill time" id="hud-time">0:00</div>
+      </div>
+
+      <div class="you">
+        <div class="you-name" id="hud-you"></div>
+        <div class="you-goal" id="hud-goal"></div>
+      </div>
+
+      <ul class="steps" id="hud-steps"></ul>
+
+      <div class="team" id="hud-team"></div>
+
+      <div class="stats">
+        <span id="hud-stats"></span>
+        <span id="hud-cp"></span>
+      </div>
+    </div>
+
+    <div id="touch" class="touch">
+      <div id="joy" aria-label="Cần gạt di chuyển">
+        <div id="joy-knob"></div>
+      </div>
+      <div class="touch-right">
+        <button id="btn-ride" class="tbtn">CƯỠI</button>
+        <button id="btn-switch" class="tbtn">ĐỔI</button>
+        <button id="btn-work" class="tbtn big">LÀM VIỆC</button>
+      </div>
+    </div>
+
+    <div id="win" class="overlay" hidden>
+      <div class="card">
+        <h2>Qua kiếp nạn rồi!</h2>
+        <p id="win-text"></p>
+        <div class="row center">
+          <button id="win-map" class="btn primary">Về bản đồ</button>
+          <button id="win-replay" class="btn">Chơi lại</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" role="status"></div>
+
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
