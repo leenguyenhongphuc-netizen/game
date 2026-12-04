@@ -1,0 +1,32 @@
+{
+  "tangseng": {
+    "name": "Đường Tăng",
+    "role": "Hỗ trợ",
+    "skill": "Niệm kinh: hồi máu và tăng tốc cho đồng đội trong vài giây",
+    "trait": "Hiền lành, dễ bị bắt cóc, cần được bảo vệ"
+  },
+  "wukong": {
+    "name": "Ngộ Không",
+    "role": "Tấn công",
+    "skill": "Gậy Như Ý: đòn đánh rộng, đánh xa khi cần",
+    "trait": "Nhanh, nóng tính, đánh mạnh"
+  },
+  "bajie": {
+    "name": "Bát Giới",
+    "role": "Tấn công gần",
+    "skill": "Cào đinh ba: húc và hất yêu quái văng ra",
+    "trait": "Ham ăn, hay than thở, khoẻ"
+  },
+  "shaseng": {
+    "name": "Sa Tăng",
+    "role": "Đỡ đòn",
+    "skill": "Gánh hành lý: chặn đòn và kéo đồng đội khỏi hố",
+    "trait": "Trầm lặng, chắc chắn, đáng tin"
+  },
+  "bailongma": {
+    "name": "Bạch Long Mã",
+    "role": "Cưỡi và lao",
+    "skill": "Lao tới: đâm xuyên hàng yêu quái, chở một người đồng đội",
+    "trait": "Vốn là Tam thái tử rồng, kiêu hãnh nhưng tốt bụng"
+  }
+}
