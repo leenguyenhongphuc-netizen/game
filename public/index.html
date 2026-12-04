@@ -2,108 +2,127 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Lốc Xoáy Bọt Biển: game co-op 2 người. Hà mã xì hơi đua phao, thợ bưng kính nhảy cùng nhau." />
+  <meta name="theme-color" content="#7fd8ff" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <title>Lốc Xoáy Bọt Biển</title>
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/css/style.css" />
 </head>
-<body>
+<body data-screen="title">
   <div id="app">
-    <!-- Màn hình: tiêu đề -->
+    <!-- Tiêu đề -->
     <section id="screen-title" class="screen active">
-      <div class="card">
-        <div class="logo" aria-hidden="true">🌀</div>
-        <h1>Lốc Xoáy Bọt Biển</h1>
-        <p class="tagline">Đua phao qua chướng ngại vật. Cùng bạn bè cứu lại mùa hè!</p>
+      <canvas id="title-art" class="bg-art" aria-hidden="true"></canvas>
+      <div class="panel title-panel">
+        <div class="logo">
+          <span class="logo-emoji" aria-hidden="true">🦛</span>
+          <h1>Lốc Xoáy<br /><span>Bọt Biển</span></h1>
+          <span class="logo-emoji" aria-hidden="true">🪟</span>
+        </div>
+        <p class="tagline">Hai người, một mục tiêu. Xì hơi cùng nhịp hoặc nhảy cùng lúc, cứu lại mùa hè!</p>
         <label class="field">
           <span>Tên của bạn</span>
           <input id="name" maxlength="16" placeholder="Nhập tên..." autocomplete="off" />
         </label>
-        <button id="btn-create" class="primary">Tạo phòng mới</button>
+        <button id="btn-create" class="btn primary">Tạo phòng mới</button>
         <div class="join-row">
-          <input id="code" maxlength="4" placeholder="Mã phòng" autocomplete="off" aria-label="Mã phòng" />
-          <button id="btn-join">Vào phòng</button>
+          <input id="code" maxlength="4" placeholder="MÃ PHÒNG" autocomplete="off" aria-label="Mã phòng" />
+          <button id="btn-join" class="btn">Vào phòng</button>
         </div>
-        <button id="btn-solo" class="ghost">Chơi đơn</button>
+        <button id="btn-solo" class="btn ghost">Chơi đơn (điều khiển cả hai)</button>
         <p id="title-error" class="error" role="alert"></p>
+        <p id="net-mode" class="hint small"></p>
       </div>
+      <button id="btn-mute" class="mute" aria-label="Bật/tắt âm thanh">🔊</button>
     </section>
 
-    <!-- Màn hình: sảnh chờ -->
+    <!-- Sảnh chờ -->
     <section id="screen-lobby" class="screen">
-      <div class="card">
+      <div class="panel">
+        <h2 id="lobby-title">Phòng chơi chung</h2>
         <p class="label">Mã phòng</p>
         <div id="lobby-code" class="code" aria-live="polite"></div>
-        <p class="hint">Gửi mã này cho bạn bè để họ cùng vào phòng.</p>
-        <h3>Người chơi <span id="lobby-count">(0/6)</span></h3>
+        <p class="hint">Gửi mã này cho bạn bè. Họ bấm "Vào phòng" và nhập mã.</p>
         <ul id="lobby-players" class="players"></ul>
-        <button id="btn-start" class="primary">Bắt đầu hành trình</button>
+        <button id="btn-start" class="btn primary">Bắt đầu hành trình</button>
         <p id="lobby-hint" class="hint"></p>
-        <button id="btn-leave" class="ghost">Rời phòng</button>
+        <button id="btn-leave" class="btn ghost">Rời phòng</button>
       </div>
     </section>
 
-    <!-- Màn hình: cốt truyện -->
+    <!-- Cốt truyện -->
     <section id="screen-story" class="screen">
-      <div class="card story" id="story-box">
-        <div id="story-chapter" class="chapter-label"></div>
-        <p id="story-text" class="story-text" aria-live="polite"></p>
-        <div class="story-foot">
-          <span id="story-progress" class="hint"></span>
-          <button id="btn-story" class="primary">Tiếp</button>
+      <div id="story-box" class="story-box">
+        <canvas id="story-art" class="story-art" aria-hidden="true"></canvas>
+        <div class="story-card">
+          <div id="story-chapter" class="chapter-label"></div>
+          <div id="story-speaker" class="speaker"></div>
+          <p id="story-text" class="story-text" aria-live="polite"></p>
+          <div class="story-foot">
+            <span id="story-progress" class="hint"></span>
+            <button id="btn-story" class="btn primary">Tiếp</button>
+          </div>
+          <p id="story-wait" class="hint" hidden>Đang chờ bạn cùng chơi sẵn sàng...</p>
         </div>
-        <p id="story-wait" class="hint" hidden>Đang chờ các bạn khác sẵn sàng...</p>
       </div>
     </section>
 
-    <!-- Màn hình: đua -->
-    <section id="screen-race" class="screen">
-      <div id="race-stage"></div>
+    <!-- Trận đấu -->
+    <section id="screen-game" class="screen">
+      <canvas id="game-canvas"></canvas>
       <div id="hud">
-        <div id="hud-top">
-          <div id="hud-chapter"></div>
-          <div id="hud-time">00:00.0</div>
-          <div id="hud-speed"></div>
+        <div class="hud-top">
+          <div id="hud-chapter" class="pill"></div>
+          <div id="hud-time" class="pill time">00:00.0</div>
+          <button id="btn-exit" class="pill ghost-pill">Thoát</button>
         </div>
-        <div id="hud-progress" aria-label="Tiến độ đua"></div>
-        <div id="hud-msg" role="status"></div>
-        <div id="hit-flash"></div>
-        <div id="countdown" hidden></div>
-        <div id="touch">
-          <button id="btn-left" aria-label="Sang trái">◀</button>
-          <button id="btn-right" aria-label="Sang phải">▶</button>
+        <div class="hud-progress" aria-label="Tiến độ">
+          <div id="hud-fill" class="hud-fill"></div>
+          <span class="hud-flag" aria-hidden="true">🏁</span>
         </div>
-        <button id="btn-exit-race" class="ghost small">Thoát</button>
+        <div id="hud-team" class="pill small"></div>
+        <div id="hud-brief" class="brief"></div>
+        <div id="touch-solo" class="touch hidden">
+          <button id="btn-left" class="touch-btn left" aria-label="Bên trái">◀</button>
+          <button id="btn-right" class="touch-btn right" aria-label="Bên phải">▶</button>
+        </div>
+        <div id="touch-team" class="touch team hidden">
+          <button id="btn-me" class="touch-btn me"><span id="btn-me-label">XÌ HƠI</span></button>
+        </div>
       </div>
     </section>
 
-    <!-- Màn hình: kết quả chương -->
+    <!-- Kết quả -->
     <section id="screen-results" class="screen">
-      <div class="card">
-        <h2>Kết quả</h2>
+      <div class="panel">
+        <h2>Về đích!</h2>
         <p id="results-chapter" class="hint"></p>
-        <table id="results-table">
-          <thead><tr><th>#</th><th>Người chơi</th><th>Thời gian</th></tr></thead>
-          <tbody></tbody>
-        </table>
+        <div id="results-stars" class="stars" aria-label="Số sao"></div>
+        <p id="results-time" class="hint"></p>
         <p id="results-hint" class="hint"></p>
-        <button id="btn-next" class="primary">Chương tiếp theo</button>
-        <button id="btn-to-lobby" class="ghost">Về sảnh</button>
+        <button id="btn-next" class="btn primary">Chương tiếp theo</button>
+        <button id="btn-results-lobby" class="btn">Về sảnh</button>
+        <p id="results-wait" class="hint" hidden>Chờ chủ phòng chuyển chương...</p>
+        <button id="btn-results-title" class="btn ghost">Thoát ra màn hình chính</button>
       </div>
     </section>
 
-    <!-- Màn hình: kết thúc -->
+    <!-- Hồi kết -->
     <section id="screen-ending" class="screen">
-      <div class="card story">
-        <div class="logo" aria-hidden="true">☀️</div>
+      <div class="panel">
+        <div class="logo"><span class="logo-emoji" aria-hidden="true">☀️</span></div>
         <h2>Hết hành trình</h2>
+        <p id="ending-stars" class="hint"></p>
         <p id="ending-text" class="story-text"></p>
-        <button id="btn-ending-lobby" class="primary">Về sảnh</button>
+        <button id="btn-ending-lobby" class="btn primary">Về sảnh</button>
         <p id="ending-hint" class="hint" hidden>Chờ chủ phòng quay về sảnh.</p>
+        <button id="btn-ending-title" class="btn ghost">Màn hình chính</button>
       </div>
     </section>
 
     <div id="toast" role="status" aria-live="polite"></div>
   </div>
-  <script type="module" src="/main.js"></script>
+  <script type="module" src="/js/main.js"></script>
 </body>
 </html>

@@ -1,72 +1,73 @@
 # Lốc Xoáy Bọt Biển
 
-Game web đua phao nhiều người chơi, lấy cảm hứng từ video mẫu: bạn cùng bạn bè trượt trên đường nước đầy chướng ngại vật (đá, búa xoay, vũng slime), qua các checkpoint và về đích trước. Chơi online bằng mã phòng 4 ký tự.
+Game co-op 2 người chơi online, vẽ hoàn toàn bằng Canvas 2D (không cần ảnh bên ngoài).
+Hai người cùng phối hợp trên một màn chơi, theo đúng cấu trúc hai video mẫu:
 
-## Cốt truyện
-
-Ngày hè đầu tiên ở Vịnh Bọt Biển, một cơn lốc bong bóng cuốn bốn người bạn đi. Viên Ngọc Hè rơi vào tay Vua Hải Tặc Bọt Biển, và không có nó mùa hè sẽ không quay lại. Các bạn phải đua qua ba chương:
-
-1. **Hồ Bơi Khởi Đầu**: làm quen với dòng nước, né đá và tăng tốc qua slime.
-2. **Thác Gai Rừng Xanh**: búa gỗ xoay quét ngang đường đua, bẫy dày hơn.
-3. **Đỉnh Bong Bóng**: chặng cuối trước Vua Hải Tặc. Người về đích đầu tiên giành lại Viên Ngọc Hè.
-
-Cuối hành trình, mỗi người nhận một hồi kết tuỳ theo thứ hạng.
+1. **Chương 1 – Chuyến phao hà mã:** hai chú hà mã ngồi trên một chiếc phao. Mỗi người xì một bên.
+   Xì đều nhịp để đi thẳng, xì cùng lúc để tăng tốc. Tránh đá, bùn nhớt và xoáy nước để về đích.
+2. **Chương 2 – Bưng kính:** hai thợ khiêng một tấm kính. Cùng nhảy qua chướng ngại vật,
+   giữ tấm kính nghiêng dưới ngưỡng cho phép, không để kính nứt hay rơi xuống hố.
+3. **Chương 3 – Thác nước Mặt Trời:** quay lại chuyến phao, dòng chảy mạnh hơn. Cả hai phải giữ nhịp để vượt thác, rồi nhận hồi kết.
 
 ## Cách chơi
 
-- **Điều khiển:** `←` `→` hoặc `A` `D` để đổi làn. Trên điện thoại dùng hai nút dưới màn hình.
-- **Va đá hoặc bị búa quét:** bị đẩy lùi 9 đơn vị và choáng một lúc.
-- **Slime xanh:** tăng tốc trong vài giây.
-- **Checkpoint:** cột vàng ghi nhận tiến độ.
-- **Nhiều người:** tối đa 6 người trong một phòng. Thanh tiến độ ở dưới hiển thị vị trí của mọi người.
-- **Chơi đơn:** bấm "Chơi đơn" để đua một mình.
+- Một người bấm **Tạo phòng mới**, gửi mã 4 ký tự cho bạn.
+- Người kia nhập mã và bấm **Vào phòng**.
+- Người tạo phòng bấm **Bắt đầu hành trình**. Cả hai bấm **Tiếp** để đọc hết cốt truyện.
+- Có thể chơi đơn bằng **Chơi đơn** (điều khiển cả hai bên).
 
-## Chạy game
+### Điều khiển
 
-Yêu cầu Node.js 22 trở lên.
+| Chương | Người 1 (bên trái) | Người 2 (bên phải) | Trên điện thoại |
+|---|---|---|---|
+| Phao hà mã | `A` hoặc `←` (xì bên trái) | `L` hoặc `→` (xì bên phải) | nút ◀ / ▶ |
+| Bưng kính | `A` hoặc `←` (nhảy) | `L` hoặc `→` (nhảy) | nút **XÌ HƠI / NHẢY** ở giữa |
+| Phím chung | `Space`, `Enter`, `F`, `W`, `↑` | | |
+
+Trong trận, mỗi người chỉ điều khiển bên của mình. Phím chung chỉ có tác dụng với bên của mình.
+
+## Chạy thử trên máy
+
+Cần Node.js 22 trở lên.
 
 ```bash
 npm install
-npm start          # mặc định http://localhost:3000 (đổi bằng biến PORT)
+npm run dev          # máy chủ tĩnh tại http://localhost:3000
+npm test             # chạy unit test vật lý (node --test)
 ```
 
-Mở trình duyệt, nhập tên và bấm **Tạo phòng mới**. Gửi mã phòng cho bạn bè, họ bấm **Vào phòng** và nhập mã. Chủ phòng bấm **Bắt đầu hành trình**; mọi người đọc cốt truyện và bấm **Sẵn sàng** thì đếm ngược 3 giây bắt đầu.
+Để thử hai người trên cùng một máy, mở hai cửa sổ trình duyệt với `?transport=local`.
+Hai trang dùng BroadcastChannel nên chỉ chạy được trong cùng một trình duyệt.
 
-## Kiểm thử
+Chơi thử tự động bằng Playwright (cần một bản Chromium và Playwright đã cài):
 
 ```bash
-npm test           # unit test cho phòng chơi (server) và vật lý phao
+BASE=http://localhost:3000 node scripts/playtest.mjs
 ```
 
-Playtest tự động cho hai người chơi (cần Playwright đã cài sẵn):
+## Kiến trúc
 
-```bash
-PORT=3000 npm start                   # terminal 1
-node tests/playtest.e2e.cjs           # terminal 2
-```
+- `public/js/sim/`: vật lý xác định (seeded RNG) cho hà mã và thợ bưng kính. Máy chủ mô phỏng, khách gửi đầu vào.
+- `public/js/art/`: vẽ cảnh, nhân vật, cốt truyện và chân dung bằng Canvas.
+- `public/js/game.js`: vòng lặp trận đấu, HUD, điều khiển bàn phím và cảm ứng.
+- `public/js/net.js`: kết nối phòng. Mặc định dùng **Supabase Realtime** (broadcast và presence).
+  Có `?transport=local` để chạy không cần mạng.
+- `public/js/main.js`: luồng màn hình (tiêu đề, sảnh, cốt truyện, trận, kết quả, hồi kết).
 
-Script này tạo phòng, cho người thứ hai vào, đi qua cốt truyện, đua và kiểm tra kết quả. Ảnh chụp màn hình được lưu vào thư mục tạm của hệ điều hành (đổi bằng biến `SHOTS`).
+Kết nối đồng bộ theo mô hình host: máy tạo phòng mô phỏng, máy còn lại nhận snapshot 30 lần/giây và nội suy.
 
-## Cấu trúc
+## Supabase
 
-```
-server/index.js     HTTP tĩnh + WebSocket (/ws)
-server/rooms.js     Vòng đời phòng: lobby -> story -> countdown -> race -> results -> ending
-shared/chapters.js  Chương, cốt truyện, giới hạn phòng (dùng chung server và client)
-public/track.js     Dựng đường đua và chướng ngại vật (có seed, mọi máy thấy giống nhau)
-public/physics.js   Vật lý phao: tốc độ, va chạm, boost, checkpoint, về đích
-public/race.js      Dựng cảnh 3D bằng Three.js và gửi vị trí lên server
-public/main.js      Giao diện các màn hình và kết nối WebSocket
-public/index.html   Các màn hình
-public/style.css    Giao diện
-tests/              Unit test và script playtest
-```
+Dự án dùng chung `pum-studio`, URL và publishable key nằm trong `public/js/config.js`.
+Publishable key là khoá công khai. Không đưa secret key vào mã nguồn.
 
-Three.js được phục vụ trực tiếp từ `node_modules/three` nên không cần CDN.
+## Deploy lên Vercel
+
+`vercel.json` trỏ thư mục `public/` làm site tĩnh, không có bước build.
+Chỉ cần import repo vào Vercel hoặc đẩy trực tiếp các file trong `public/`.
 
 ## Giới hạn đã biết
 
-- Server chỉ kiểm tra tốc độ tối đa khi nhận vị trí, chưa phải server chống gian lận hoàn chỉnh.
-- Va chạm được tính trên máy của từng người chơi. Lệch mạng nhỏ có thể làm kết quả khác nhau một chút.
-- Mất kết nối là phải tải lại trang và tạo/vào phòng lại; chưa có tự động kết nối lại.
-- Không lưu tiến độ hay bảng xếp hạng giữa các phiên.
+- Đồng bộ mạng phụ thuộc Supabase Realtime. Nếu kết nối chậm, hình có thể giật nhẹ, nhưng trận vẫn đồng bộ theo host.
+- Nếu một người rời phòng giữa trận, máy còn lại hiện thông báo và về sảnh.
+- Chưa có âm thanh nhạc nền. Hiệu ứng âm thanh được tổng hợp bằng WebAudio.

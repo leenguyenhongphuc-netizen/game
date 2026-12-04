@@ -1,19 +1,22 @@
 {
   "name": "loc-xoay-bot-bien",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Lốc Xoáy Bọt Biển - game đua phao nhiều người chơi qua chướng ngại vật",
+  "description": "Lốc Xoáy Bọt Biển - game co-op 2 người: hà mã đua phao và thợ bưng kính",
   "type": "module",
-  "main": "server/index.js",
   "scripts": {
-    "start": "node server/index.js",
+    "build:vendor": "esbuild node_modules/@supabase/supabase-js/dist/index.mjs --bundle --format=esm --minify --outfile=public/vendor/supabase.esm.js",
+    "dev": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.js"
   },
   "engines": {
     "node": ">=22"
   },
+  "license": "ISC",
   "dependencies": {
-    "three": "^0.170.0",
-    "ws": "^8.23.1"
+    "@supabase/supabase-js": "^2.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
   }
 }
