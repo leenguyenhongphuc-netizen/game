@@ -5,20 +5,33 @@
 - Từ 1 đến 5 người. Mỗi người chọn một nhân vật khác nhau. Nếu chưa đủ người, nhân vật còn lại do máy điều khiển.
 - Một màn chơi là một **kiếp nạn** trong 81 kiếp nạn của nguyên tác.
 
-## Vòng chơi
-1. Mở đầu: cốt truyện của kiếp nạn (theo nguyên tác).
-2. Trận: yêu quái bắt cóc, đòi ăn thịt, bắt Đường Tăng làm chồng, công chúa, cổng thành, sông, lửa... Mỗi kiếp có một cơ chế chính:
-   - `boss`: đánh một yêu quái lớn.
-   - `puzzle`: tìm đường, giải một việc để đi tiếp.
-   - `escort`: hộ tống Đường Tăng qua khu vực nguy hiểm.
-   - `trick`: nhận diện yêu quái đang biến hình.
-   - `river`: vượt sông.
-   - `fight`: đánh đám yêu quái.
-3. Kết: phần đầu kiếp nạn đã qua, cốt truyện chuyển sang kiếp kế tiếp.
+## Lối chơi: cùng làm một việc để qua ải
+- Không đánh nhau là chính. Mỗi kiếp là một **việc chung** cần làm: đưa xe hàng qua cầu, mang đèn qua hang tối, bắc ván qua sông, mở cổng, gỡ dây bị vướng, đưa Đường Tăng về đến nơi an toàn.
+- Yêu quái có mặt nhưng cách chơi là **lẩn tránh, đánh lạc hướng, đưa người qua**, không phải hạ hết địch.
+- Không có thanh máu. Sai thì mất thời gian hoặc bị "phát hiện" (chuông báo, phải quay lại điểm lưu gần nhất). Số lần phát hiện giới hạn để có căng thẳng.
 
-## Phối hợp
-- Mỗi nhân vật có vai trò và kỹ năng riêng (xem `data/characters.json`).
-- Kiếp nạn có số người tối thiểu và tối đa (`min_players`, `max_players`). Nhóm nhiều người có thêm nhiệm vụ phối hợp (`co_op`).
+### Trả lời câu hỏi: hồi máu và tấn công xa có ích không?
+- **Không** nếu giữ nguyên như game đánh nhau. Vì không có máu để hồi, và không có trận đấu để đánh xa.
+- Vẫn có ích khi biến thành kỹ năng làm việc:
+  - Hồi máu → **dẫn đường / giữ nhịp** (Đường Tăng): hé lộ đường, giữ đồng đội khỏi lạc.
+  - Tấn công xa → **với tới** (Ngộ Không): kéo dài gậy để chạm công tắc, dây, đồ ở xa.
+  - Cận chiến mạnh → **khiêng, đẩy** (Bát Giới): xe, đá, cửa nặng.
+  - Phòng thủ → **giữ thăng bằng** (Sa Tăng): giữ ván, thùng hàng, dây.
+  - Đi xa → **chở** (Bạch Long Mã): đưa một người qua sông hoặc hố.
+
+### Vòng lặp một kiếp
+1. Mở đầu: cốt truyện theo nguyên tác, đặt mục tiêu.
+2. Việc chung: mỗi người làm vai trò riêng, phải nhịp với nhau (ví dụ: một người giữ ván, một người đẩy xe, một người chở).
+3. Thử thách: yêu quái bắt cóc, cần cứu; cổng khoá, cần công tắc ở hai đầu; sương mù, cần người dẫn đường.
+4. Kết: hoàn thành việc, cốt truyện chuyển sang kiếp kế tiếp.
+
+### Mẫu cơ chế (`mechanic` trong dữ liệu)
+- `escort`: hộ tống Đường Tăng qua khu vực có yêu quái đi tuần.
+- `puzzle`: công tắc và đường đi cần hai người cùng làm.
+- `river`: bắc ván, chở người qua sông.
+- `trick`: nhận diện yêu quái đang biến hình, dùng dẫn đường để tìm ra.
+- `boss`: đối đầu lớn nhưng vẫn theo việc chung (đưa đồ, khoá cổng), không phải đánh hạ hết.
+- `fight`: đẩy lui đám yêu quái nhỏ bằng cách đánh lạc hướng hoặc khiêng vật chắn.
 
 ## Dữ liệu
 - `data/characters.json`: 5 nhân vật.

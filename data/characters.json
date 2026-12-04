@@ -1,32 +1,32 @@
 {
   "tangseng": {
     "name": "Đường Tăng",
-    "role": "Hỗ trợ",
-    "skill": "Niệm kinh: hồi máu và tăng tốc cho đồng đội trong vài giây",
-    "trait": "Hiền lành, dễ bị bắt cóc, cần được bảo vệ"
+    "role": "Người dẫn đường",
+    "skill": "Hào quang dẫn lối: hé lộ đường đi và điểm cần bấm để qua ải",
+    "trait": "Hiền lành, cần được hộ tống, không biết võ"
   },
   "wukong": {
     "name": "Ngộ Không",
-    "role": "Tấn công",
-    "skill": "Gậy Như Ý: đòn đánh rộng, đánh xa khi cần",
-    "trait": "Nhanh, nóng tính, đánh mạnh"
+    "role": "Với tới",
+    "skill": "Gậy Như Ý kéo dài: với tới công tắc, dây treo và đồ ở xa",
+    "trait": "Nhanh nhẹn, hay tò mò"
   },
   "bajie": {
     "name": "Bát Giới",
-    "role": "Tấn công gần",
-    "skill": "Cào đinh ba: húc và hất yêu quái văng ra",
-    "trait": "Ham ăn, hay than thở, khoẻ"
+    "role": "Gánh nặng",
+    "skill": "Khiêng và đẩy vật nặng: xe đẩy, đá chắn, cửa gỗ",
+    "trait": "Khoẻ, ham ăn, hay than thở"
   },
   "shaseng": {
     "name": "Sa Tăng",
-    "role": "Đỡ đòn",
-    "skill": "Gánh hành lý: chặn đòn và kéo đồng đội khỏi hố",
-    "trait": "Trầm lặng, chắc chắn, đáng tin"
+    "role": "Giữ thăng bằng",
+    "skill": "Giữ ván, dây và thùng hàng không bị lật khi người khác đi qua",
+    "trait": "Trầm lặng, chắc chắn"
   },
   "bailongma": {
     "name": "Bạch Long Mã",
-    "role": "Cưỡi và lao",
-    "skill": "Lao tới: đâm xuyên hàng yêu quái, chở một người đồng đội",
-    "trait": "Vốn là Tam thái tử rồng, kiêu hãnh nhưng tốt bụng"
+    "role": "Chở",
+    "skill": "Chở một người đồng đội qua sông hoặc hố nước",
+    "trait": "Kiêu hãnh nhưng tốt bụng"
   }
 }
