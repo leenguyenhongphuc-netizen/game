@@ -1,6 +1,7 @@
 {
   "cleanUrls": true,
   "outputDirectory": "public",
+  "rewrites": [{ "source": "/", "destination": "/tay-du-ky/index.html" }],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
   ]

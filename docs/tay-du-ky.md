@@ -48,3 +48,11 @@
 1. Đối chiếu 73 kiếp `todo` với nguyên tác. Cần bản văn (bản dịch tiếng Việt hoặc file) để làm đúng thứ tự và số hồi.
 2. Quyết định đồ hoạ 3D bằng three.js (đề xuất) hay giữ 2D.
 3. Dựng màn chơi đầu tiên (Hắc Phong sơn hoặc Lưu Sa hà) để thử vòng lặp co-op 2 đến 5 người.
+
+## Demo đã có: Lưu Sa hà (3D)
+- Mở tại `public/tay-du-ky/index.html`, dùng three.js (`public/vendor/three.module.js`).
+- Chạy: `npm run dev` rồi mở `http://localhost:3000/tay-du-ky/`.
+- Hiện là chế độ một người: bạn chọn một nhân vật (phím 1–5), bốn nhân vật còn lại do máy điều khiển.
+- Đã thử bằng trình duyệt thật: bot tự đưa Đường Tăng qua sông trong khoảng 10 giây, không rơi lần nào, không có lỗi console.
+- Chưa có: chơi nhiều người qua mạng (Supabase). Đây là bước tiếp theo.
+- Kiểm thử nhanh: `BASE=http://localhost:3000 node scripts/tdk-smoke.mjs`.
