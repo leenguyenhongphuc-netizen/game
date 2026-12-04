@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Lốc Xoáy Bọt Biển</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Màn hình: tiêu đề -->
+    <section id="screen-title" class="screen active">
+      <div class="card">
+        <div class="logo" aria-hidden="true">🌀</div>
+        <h1>Lốc Xoáy Bọt Biển</h1>
+        <p class="tagline">Đua phao qua chướng ngại vật. Cùng bạn bè cứu lại mùa hè!</p>
+        <label class="field">
+          <span>Tên của bạn</span>
+          <input id="name" maxlength="16" placeholder="Nhập tên..." autocomplete="off" />
+        </label>
+        <button id="btn-create" class="primary">Tạo phòng mới</button>
+        <div class="join-row">
+          <input id="code" maxlength="4" placeholder="Mã phòng" autocomplete="off" aria-label="Mã phòng" />
+          <button id="btn-join">Vào phòng</button>
+        </div>
+        <button id="btn-solo" class="ghost">Chơi đơn</button>
+        <p id="title-error" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- Màn hình: sảnh chờ -->
+    <section id="screen-lobby" class="screen">
+      <div class="card">
+        <p class="label">Mã phòng</p>
+        <div id="lobby-code" class="code" aria-live="polite"></div>
+        <p class="hint">Gửi mã này cho bạn bè để họ cùng vào phòng.</p>
+        <h3>Người chơi <span id="lobby-count">(0/6)</span></h3>
+        <ul id="lobby-players" class="players"></ul>
+        <button id="btn-start" class="primary">Bắt đầu hành trình</button>
+        <p id="lobby-hint" class="hint"></p>
+        <button id="btn-leave" class="ghost">Rời phòng</button>
+      </div>
+    </section>
+
+    <!-- Màn hình: cốt truyện -->
+    <section id="screen-story" class="screen">
+      <div class="card story" id="story-box">
+        <div id="story-chapter" class="chapter-label"></div>
+        <p id="story-text" class="story-text" aria-live="polite"></p>
+        <div class="story-foot">
+          <span id="story-progress" class="hint"></span>
+          <button id="btn-story" class="primary">Tiếp</button>
+        </div>
+        <p id="story-wait" class="hint" hidden>Đang chờ các bạn khác sẵn sàng...</p>
+      </div>
+    </section>
+
+    <!-- Màn hình: đua -->
+    <section id="screen-race" class="screen">
+      <div id="race-stage"></div>
+      <div id="hud">
+        <div id="hud-top">
+          <div id="hud-chapter"></div>
+          <div id="hud-time">00:00.0</div>
+          <div id="hud-speed"></div>
+        </div>
+        <div id="hud-progress" aria-label="Tiến độ đua"></div>
+        <div id="hud-msg" role="status"></div>
+        <div id="hit-flash"></div>
+        <div id="countdown" hidden></div>
+        <div id="touch">
+          <button id="btn-left" aria-label="Sang trái">◀</button>
+          <button id="btn-right" aria-label="Sang phải">▶</button>
+        </div>
+        <button id="btn-exit-race" class="ghost small">Thoát</button>
+      </div>
+    </section>
+
+    <!-- Màn hình: kết quả chương -->
+    <section id="screen-results" class="screen">
+      <div class="card">
+        <h2>Kết quả</h2>
+        <p id="results-chapter" class="hint"></p>
+        <table id="results-table">
+          <thead><tr><th>#</th><th>Người chơi</th><th>Thời gian</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="results-hint" class="hint"></p>
+        <button id="btn-next" class="primary">Chương tiếp theo</button>
+        <button id="btn-to-lobby" class="ghost">Về sảnh</button>
+      </div>
+    </section>
+
+    <!-- Màn hình: kết thúc -->
+    <section id="screen-ending" class="screen">
+      <div class="card story">
+        <div class="logo" aria-hidden="true">☀️</div>
+        <h2>Hết hành trình</h2>
+        <p id="ending-text" class="story-text"></p>
+        <button id="btn-ending-lobby" class="primary">Về sảnh</button>
+        <p id="ending-hint" class="hint" hidden>Chờ chủ phòng quay về sảnh.</p>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
